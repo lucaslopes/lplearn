@@ -12,7 +12,8 @@ learning experiment stages; `0.9.0` adds aggregation bounds, `0.10.0` adds
 finite-population experiments, `0.11.0` adds commons, and `0.12.0` adds
 manuscript tables, figures, tutorial assets and web data export. `0.13.0`
 qualifies dependency and release support across the target matrix. `1.0.0`
-adds a public Rust online API for application-owned queue decisions. See
+adds a public Rust online API for application-owned queue decisions. [Version 1.0.1](CHANGELOG.md)
+updates the JSON parser and web dependencies. See
 [the single-job workflow and policy plots](docs/python-baseline.md).
 For reproducible CLI timing and policy comparisons, see the
 [benchmark protocol](docs/benchmark-protocol.md).
