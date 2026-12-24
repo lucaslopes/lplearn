@@ -35,8 +35,8 @@ jobs:
     outputs:
       version: ${{ steps.metadata.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Require matching package versions
@@ -90,8 +90,8 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           architecture: ${{ matrix.python_arch }}
@@ -140,7 +140,7 @@ jobs:
       - if: runner.os == 'Windows'
         shell: cmd
         run: lplearn.cmd backend ping
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-${{ matrix.os }}-${{ matrix.python_arch }}
           path: dist/*.whl
@@ -150,8 +150,8 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - uses: dtolnay/rust-toolchain@stable
@@ -179,7 +179,7 @@ jobs:
       - run: python -m lplearn backend ping
       - run: python -m pip check
       - run: lplearn backend ping
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-sdist
           path: dist/*.tar.gz
@@ -192,10 +192,10 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: refs/tags/v1.0.1
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Match the immutable tag and successful release run
@@ -242,7 +242,7 @@ jobs:
               raise SystemExit("The supplied run is not the successful release for the audited tag")
           print(f"Verified tag v1.0.1 at {commit} and GitHub Actions run {run_id}")
           PY
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
@@ -297,7 +297,7 @@ jobs:
           for name, digest in sorted(digests.items()):
               print(f"{digest}  {name}")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: audited-release-distributions
           path: dist/*
@@ -313,7 +313,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: audited-release-distributions
           path: dist
@@ -353,7 +353,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           architecture: ${{ matrix.python_arch }}
@@ -374,7 +374,7 @@ jobs:
           print("Python machine:", actual, "expected architecture:", expected)
           raise SystemExit(0 if actual in aliases[expected] else 1)
           PY
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: audited-release-distributions
           path: expected
