@@ -59,7 +59,7 @@ transition-observation clock.
 
 ```toml
 [dependencies]
-lplearn = { git = "https://github.com/lucaslopes/lplearn", tag = "v1.0.0", default-features = false }
+lplearn = { git = "https://github.com/lucaslopes/lplearn", tag = "v1.0.1", default-features = false }
 ```
 
 This plan distributes the Rust source through the versioned GitHub repository

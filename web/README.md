@@ -12,10 +12,10 @@ The toll plaza is a teaching picture for queues that share limited resources. It
 
 ## Run
 
-Use Node 20 or later.
+Use Node 24 as in CI. The build tools also support Node 20.19+ on the 20.x line and Node 22.13+ on the 22.x line.
 
 ```bash
-npm --prefix web install
+npm --prefix web ci
 npm --prefix web run dev      # http://localhost:5173
 npm --prefix web test         # engine tests against the Python reference values
 npm --prefix web run build    # static site in web/dist (relative paths; open from any folder or static host)
